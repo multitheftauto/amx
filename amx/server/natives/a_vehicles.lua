@@ -366,6 +366,10 @@ end
 -- 13 - CARMODTYPE_VENT_LEFT
 
 function GetVehicleComponentType(amx, componentid)
+	-- SA-MP assigns separate types to the 2 sides of a bonnet vent
+	if componentid == 1142 or componentid == 1144 then return 13 end
+	if componentid == 1143 or componentid == 1145 then return 12 end
+
 	local components = {
 		['Spoiler'] = 0,
 		['Hood'] = 1,
@@ -379,10 +383,6 @@ function GetVehicleComponentType(amx, componentid)
 		['Hydraulics'] = 9,
 		['Front Bumper'] = 10,
 		['Rear Bumper'] = 11,
-
-		-- TODO:
-		-- 12 - CARMODTYPE_VENT_RIGHT
-		-- 13 - CARMODTYPE_VENT_LEFT
 		['Vent'] = 12
 	}
 	local componentName = getVehicleUpgradeSlotName(componentid)

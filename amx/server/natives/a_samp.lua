@@ -390,7 +390,7 @@ function AddStaticVehicleEx(amx, model, x, y, z, angle, color1, color2, respawnD
 	return vehID
 end
 
-function AddStaticPickup(amx, model, type, x, y, z, world)
+function CreatePickup(amx, model, type, x, y, z, world)
 	local mtaPickupType, mtaPickupAmount, mtaPickupAmmo
 	if model == 1240 then		-- health
 		mtaPickupType = 0
@@ -425,7 +425,11 @@ function AddStaticPickup(amx, model, type, x, y, z, world)
 	return addElem(g_Pickups, pickup)
 end
 
-CreatePickup = AddStaticPickup
+function AddStaticPickup(amx, model, type, x, y, z, world)
+	local id = CreatePickup(amx, model, type, x, y, z, world)
+	if id == -1 then return false end
+	return true
+end
 
 function DestroyPickup(amx, pickup)
 	removeElem(g_Pickups, pickup)
