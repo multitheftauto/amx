@@ -693,11 +693,9 @@ function SetPlayerRaceCheckpoint(type, x, y, z, nextX, nextY, nextZ, size)
 	g_PlayerRaceCheckpoint = {
 		marker = createMarker(x, y, z, type < 2 and 'checkpoint' or 'ring', size, 255, 0, 0),
 		colshape = type < 2 and createColCircle(x, y, size) or createColSphere(x, y, z, size * 1.5),
-		blip = createBlip(x, y, z, 0, 2, 255, 0, 0),
-		nextblip = createBlip(nextX, nextY, nextZ, 0, 1, 255, 0, 0)
+		blip = createBlip(x, y, z, 0, 2, 255, 0, 0)
 	}
 	setBlipOrdering(g_PlayerRaceCheckpoint.blip, 2)
-	setBlipOrdering(g_PlayerRaceCheckpoint.nextblip, 2)
 	if type == 1 or type == 4 then
 		setMarkerIcon(g_PlayerRaceCheckpoint.marker, 'finish')
 	end
@@ -1906,7 +1904,7 @@ end
 
 function SetPlayerPosFindZ(x, y, z)
 	local hitZ = getGroundPosition(x, y, z)
-	if hitZ and hitZ ~= 0 then z = hitZ + 1 end
+	if hitZ and hitZ ~= 0 then z = hitZ + 1.5 end
 	setElementPosition(localPlayer, x, y, z)
 end
 
