@@ -254,7 +254,10 @@ function SetSVarFloat(amx, varname, value)
 end
 
 function DeleteSVar(amx, varname)
-	g_SVars[varname:upper()] = nil
+	local key = varname:upper()
+	if not g_SVars[key] then return false end
+
+	g_SVars[key] = nil
 	return true
 end
 

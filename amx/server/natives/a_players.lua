@@ -801,7 +801,12 @@ function SetPVarFloat(amx, player, varname, value)
 end
 
 function DeletePVar(amx, player, varname)
-	g_Players[getElemID(player)].pvars[varname:upper()] = nil
+	local pvars = g_Players[getElemID(player)].pvars
+	local key = varname:upper()
+
+	if not pvars[key] then return false end
+
+	pvars[key] = nil
 	return true
 end
 
